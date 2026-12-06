@@ -8,6 +8,12 @@ Un réseau AWS **sécurisé par défaut**, décrit en Terraform, exécuté sur [
 
 *A least-privilege AWS lab in Terraform, applied on LocalStack, checked with Checkov, and closed back by a remediation Lambda. LocalStack answers APIs; it does not filter packets.*
 
+## À quoi ça sert
+
+Ce projet montre comment construire un réseau cloud sécurisé **en code**, puis le vérifier avant de le déployer. Il tourne en local, sans compte AWS, grâce à LocalStack (un émulateur d'AWS).
+
+Exemple : quelqu'un ouvre par erreur le port SSH (22) à tout Internet. Une fonction Lambda détecte cette règle et la referme automatiquement. Elle fait de même si un espace de stockage (bucket S3) est rendu public par accident. En amont, l'outil Checkov examine le code Terraform et bloquerait cette modification **avant** le déploiement.
+
 Aucun compte AWS n'est nécessaire pour le parcours Community : la facture reste à zéro. L'émulateur répond aux API ; il ne remplace pas un réseau.
 
 Auteur : **Void Lark**.
