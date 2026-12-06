@@ -1,0 +1,5 @@
+aws_region        = "eu-west-3"
+name_prefix       = "voidlark"
+vpc_cidr          = "10.42.0.0/16"
+admin_cidr        = "10.42.0.0/16"
+enable_cloudtrail = false

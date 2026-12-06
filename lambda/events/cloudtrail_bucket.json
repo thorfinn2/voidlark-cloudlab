@@ -1,0 +1,14 @@
+{
+  "version": "0",
+  "detail-type": "AWS API Call via CloudTrail",
+  "source": "aws.s3",
+  "account": "000000000000",
+  "region": "eu-west-3",
+  "detail": {
+    "eventSource": "s3.amazonaws.com",
+    "eventName": "PutBucketPolicy",
+    "requestParameters": {
+      "bucketName": "voidlark-victim"
+    }
+  }
+}

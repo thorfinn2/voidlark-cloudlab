@@ -1,0 +1,10 @@
+framework:
+  - terraform
+directory:
+  - terraform
+compact: true
+quiet: true
+download-external-modules: false
+skip-path:
+  - terraform/.terraform
+  - terraform/.build

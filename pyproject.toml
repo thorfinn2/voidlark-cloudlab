@@ -1,0 +1,5 @@
+[tool.pytest.ini_options]
+testpaths = ["lambda/tests"]
+markers = [
+  "integration: nécessite un LocalStack déjà démarré et le lab appliqué",
+]

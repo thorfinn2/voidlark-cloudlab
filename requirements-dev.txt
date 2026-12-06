@@ -1,0 +1,8 @@
+pytest==9.2.0
+boto3==1.44.14
+moto[s3,ec2]==5.2.6
+checkov==3.1.47
+# 0.26+ imports hcl2.SerializationOptions, which python-hcl2 8.2
+# (also required by Checkov) does not export. 0.25 still drives Terraform.
+terraform-local==0.25.0
+awscli-local==0.23.0

@@ -1,0 +1,43 @@
+name: voidlark
+
+services:
+  localstack:
+    image: ${LOCALSTACK_IMAGE:-localstack/localstack:4.14.0}
+    container_name: voidlark-localstack
+    hostname: voidlark-localstack
+    ports:
+      # Boucle locale seulement : l'API LocalStack n'a pas d'authentification.
+      # Ne jamais publier 4566 sur 0.0.0.0 (Docker contourne ufw). Codespaces :
+      # LOCALSTACK_BIND est fixé à 0.0.0.0 dans .devcontainer, car la machine
+      # n'est pas sur un réseau local et les ports restent privés.
+      - "${LOCALSTACK_BIND:-127.0.0.1}:4566:4566"
+    environment:
+      SERVICES: ${SERVICES:-ec2,s3,kms,iam,sts,lambda,logs,events,sqs,sns}
+      EAGER_SERVICE_LOADING: "1"
+      DEBUG: ${DEBUG:-0}
+      # Lambdas join this network and call LocalStack by its container IP.
+      # Do not set HOSTNAME_FROM_LAMBDA to a hostname: LocalStack copies it
+      # into the container DNS field, which Docker 29 rejects.
+      LAMBDA_DOCKER_NETWORK: voidlark_lab
+      LAMBDA_RUNTIME_ENVIRONMENT_TIMEOUT: "180"
+      LOCALSTACK_AUTH_TOKEN: ${LOCALSTACK_AUTH_TOKEN:-}
+    volumes:
+      # Risque accepté pour un lab local : le socket Docker donne le contrôle
+      # de l'hôte à tout ce qui atteint LocalStack (Lambda Docker, init hooks).
+      # Il est nécessaire aux fonctions Lambda. À ne jamais reproduire sur un
+      # serveur partagé ni derrière un port exposé. Voir SECURITY.md.
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      lab:
+        aliases:
+          - voidlark-localstack
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:4566/_localstack/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 25s
+
+networks:
+  lab:
+    name: voidlark_lab
