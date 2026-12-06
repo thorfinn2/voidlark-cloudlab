@@ -4,8 +4,8 @@ Projet : laboratoire local LocalStack + Terraform (pseudonyme Void Lark). Aucun 
 
 ## Signaler une vulnérabilité
 
-1. Avis de sécurité privé GitHub : onglet « Security » → « Report a vulnerability » (à activer dans les réglages du dépôt par le propriétaire ; GitHub ne propose ce formulaire que pour un dépôt public).
-2. À défaut, ou tant que le dépôt est privé : <https://voidlark.me/.well-known/security.txt> (contact par le profil GitHub, sans donnée sensible).
+1. Avis de sécurité privé GitHub : onglet « Security » → « Report a vulnerability ».
+2. À défaut : <https://voidlark.me/.well-known/security.txt> (contact par le profil GitHub, sans donnée sensible).
 
 Aucune adresse électronique n'est publiée. N'envoyez pas de donnée personnelle et ne publiez pas de preuve de concept fonctionnelle dans une issue publique.
 
